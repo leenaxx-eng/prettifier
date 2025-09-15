@@ -1,8 +1,0 @@
-Your flight details:
-
-Departure: D(2025-09-20T00:00Z) from #LAX to ##EGLL
-Flight time: T12(2025-09-20T12:30-07:00)
-Arrival: T24(2025-09-21T08:15+01:00)
-
-*#LAX is the departure city.
-##EGLL is the arrival airport.
