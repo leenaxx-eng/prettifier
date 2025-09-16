@@ -4,7 +4,6 @@ import java.time.format.*;
 import java.util.*;
 import java.util.regex.*;
 
-
 class Airport {
     String name;
     String city;
@@ -28,7 +27,6 @@ public class Prettifier {
     public static final String BLUE = "\u001B[34m";
     public static final String CYAN = "\u001B[36m";
     public static final String BOLD = "\u001B[1m";
-    public static final String UNDERLINE = "\u001B[4m";
 
     public static void main(String[] args) {
         if (args.length == 1 && args[0].equals("-h")) {
@@ -88,7 +86,7 @@ public class Prettifier {
             System.out.println(RED + "Error writing output file" + RESET);
         }
 
-        // Konsooli kuvame ANSI värvidega
+        // Terminalis kuvame ANSI värvidega
         System.out.println(processedText);
     }
 
@@ -141,18 +139,17 @@ public class Prettifier {
         return map;
     }
 
-   private static String replaceAirportCodes(String text, Map<String, Airport> airportMap) {
-    // Esiteks ICAO koodid (##XXXX)
-    text = replacePattern(text, "\\*##([A-Z]{4})", airportMap, true);
-    text = replacePattern(text, "##([A-Z]{4})", airportMap, false);
+    private static String replaceAirportCodes(String text, Map<String, Airport> airportMap) {
+        // Esiteks ICAO koodid (##XXXX)
+        text = replacePattern(text, "\\*##([A-Z]{4})", airportMap, true);
+        text = replacePattern(text, "##([A-Z]{4})", airportMap, false);
 
-    // Siis IATA koodid (#XXX)
-    text = replacePattern(text, "\\*#([A-Z]{3})", airportMap, true);
-    text = replacePattern(text, "#([A-Z]{3})", airportMap, false);
+        // Siis IATA koodid (#XXX)
+        text = replacePattern(text, "\\*#([A-Z]{3})", airportMap, true);
+        text = replacePattern(text, "#([A-Z]{3})", airportMap, false);
 
-    return text;
-}
-
+        return text;
+    }
 
     private static String replacePattern(String text, String regex, Map<String, Airport> map, boolean city) {
         Pattern pattern = Pattern.compile(regex);
@@ -213,16 +210,16 @@ public class Prettifier {
     }
 
     private static String cleanWhitespace(String text) {
-        text = text.replaceAll("\\v", "\n")
-                .replace("\f", "\n")
-                .replace("\r", "\n");
+        // Asendab nii tegelikud kontrollmärgid kui ka stringid "\v", "\f", "\r"
+        text = text.replaceAll("[\\v\\f\\r]", "\n");
+        text = text.replaceAll("\\\\v", "\n")
+                   .replaceAll("\\\\f", "\n")
+                   .replaceAll("\\\\r", "\n");
         text = text.replaceAll("(?m)\\n{3,}", "\n\n");
         return text;
     }
 
-    // Abimeetod, mis eemaldab ANSI värvikoodid failikirjutuseks
     private static String stripAnsi(String input) {
         return input.replaceAll("\u001B\\[[;\\d]*m", "");
     }
 }
-
