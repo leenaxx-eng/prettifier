@@ -4,6 +4,7 @@ import java.time.format.*;
 import java.util.*;
 import java.util.regex.*;
 
+
 class Airport {
     String name;
     String city;
@@ -19,6 +20,15 @@ class Airport {
 }
 
 public class Prettifier {
+
+    // ANSI värvid
+    public static final String RESET = "\u001B[0m";
+    public static final String RED = "\u001B[31m";
+    public static final String GREEN = "\u001B[32m";
+    public static final String BLUE = "\u001B[34m";
+    public static final String CYAN = "\u001B[36m";
+    public static final String BOLD = "\u001B[1m";
+    public static final String UNDERLINE = "\u001B[4m";
 
     public static void main(String[] args) {
         if (args.length == 1 && args[0].equals("-h")) {
@@ -37,13 +47,13 @@ public class Prettifier {
 
         File inputFile = new File(inputPath);
         if (!inputFile.exists()) {
-            System.out.println("Input not found");
+            System.out.println(RED + "Input not found" + RESET);
             return;
         }
 
         File airportFile = new File(airportLookupPath);
         if (!airportFile.exists()) {
-            System.out.println("Airport lookup not found");
+            System.out.println(RED + "Airport lookup not found" + RESET);
             return;
         }
 
@@ -51,7 +61,7 @@ public class Prettifier {
         try {
             airportMap = loadAirportLookup(airportFile);
         } catch (Exception e) {
-            System.out.println("Airport lookup malformed");
+            System.out.println(RED + "Airport lookup malformed" + RESET);
             return;
         }
 
@@ -62,7 +72,7 @@ public class Prettifier {
                 inputText.append(line).append("\n");
             }
         } catch (IOException e) {
-            System.out.println("Error reading input file");
+            System.out.println(RED + "Error reading input file" + RESET);
             return;
         }
 
@@ -72,14 +82,18 @@ public class Prettifier {
         processedText = cleanWhitespace(processedText);
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(outputPath))) {
-            bw.write(processedText);
+            // Faili kirjutame ilma ANSI värvideta
+            bw.write(stripAnsi(processedText));
         } catch (IOException e) {
-            System.out.println("Error writing output file");
+            System.out.println(RED + "Error writing output file" + RESET);
         }
+
+        // Konsooli kuvame ANSI värvidega
+        System.out.println(processedText);
     }
 
     private static void printUsage() {
-        System.out.println("itinerary usage:");
+        System.out.println(CYAN + "itinerary usage:" + RESET);
         System.out.println("java Prettifier ./input.txt ./output.txt ./airport-lookup.csv");
     }
 
@@ -112,10 +126,10 @@ public class Prettifier {
                 rowNum++;
                 String[] parts = line.split(",");
                 if (parts.length < columns.length ||
-                    parts[nameIndex].isEmpty() ||
-                    parts[cityIndex].isEmpty() ||
-                    parts[iataIndex].isEmpty() ||
-                    parts[icaoIndex].isEmpty()) {
+                        parts[nameIndex].isEmpty() ||
+                        parts[cityIndex].isEmpty() ||
+                        parts[iataIndex].isEmpty() ||
+                        parts[icaoIndex].isEmpty()) {
                     throw new Exception("Malformed row at line " + rowNum);
                 }
                 Airport airport = new Airport(parts[nameIndex], parts[cityIndex], parts[iataIndex], parts[icaoIndex]);
@@ -127,17 +141,18 @@ public class Prettifier {
         return map;
     }
 
-    private static String replaceAirportCodes(String text, Map<String, Airport> airportMap) {
-        // *#IATA → linn
-        text = replacePattern(text, "\\*#([A-Z]{3})", airportMap, true);
-        // *##ICAO → linn
-        text = replacePattern(text, "\\*##([A-Z]{4})", airportMap, true);
-        // #IATA → lennujaama nimi
-        text = replacePattern(text, "#([A-Z]{3})", airportMap, false);
-        // ##ICAO → lennujaama nimi
-        text = replacePattern(text, "##([A-Z]{4})", airportMap, false);
-        return text;
-    }
+   private static String replaceAirportCodes(String text, Map<String, Airport> airportMap) {
+    // Esiteks ICAO koodid (##XXXX)
+    text = replacePattern(text, "\\*##([A-Z]{4})", airportMap, true);
+    text = replacePattern(text, "##([A-Z]{4})", airportMap, false);
+
+    // Siis IATA koodid (#XXX)
+    text = replacePattern(text, "\\*#([A-Z]{3})", airportMap, true);
+    text = replacePattern(text, "#([A-Z]{3})", airportMap, false);
+
+    return text;
+}
+
 
     private static String replacePattern(String text, String regex, Map<String, Airport> map, boolean city) {
         Pattern pattern = Pattern.compile(regex);
@@ -146,7 +161,9 @@ public class Prettifier {
         while (matcher.find()) {
             String code = matcher.group(1);
             Airport a = map.get(code);
-            String replacement = (a != null) ? (city ? a.city : a.name) : matcher.group(0);
+            String replacement = (a != null)
+                    ? BOLD + GREEN + (city ? a.city : a.name) + RESET
+                    : RED + matcher.group(0) + RESET;
             matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
         }
         matcher.appendTail(sb);
@@ -154,19 +171,13 @@ public class Prettifier {
     }
 
     private static String replaceDatesAndTimes(String text) {
-        // D(...)
-        text = replaceDatePattern(text, "D\\(([^)]+)\\)", "dd MMM yyyy");
-
-        // T12(...)
-        text = replaceDatePattern(text, "T12\\(([^)]+)\\)", "hh:mma (XXX)");
-
-        // T24(...)
-        text = replaceDatePattern(text, "T24\\(([^)]+)\\)", "HH:mm (XXX)");
-
+        text = replaceDatePattern(text, "D\\(([^)]+)\\)", "dd MMM yyyy", GREEN);
+        text = replaceDatePattern(text, "T12\\(([^)]+)\\)", "hh:mma XXX", BLUE);
+        text = replaceDatePattern(text, "T24\\(([^)]+)\\)", "HH:mm XXX", BLUE);
         return text;
     }
 
-    private static String replaceDatePattern(String text, String regex, String pattern) {
+    private static String replaceDatePattern(String text, String regex, String pattern, String color) {
         Pattern p = Pattern.compile(regex);
         Matcher m = p.matcher(text);
         StringBuffer sb = new StringBuffer();
@@ -175,10 +186,25 @@ public class Prettifier {
             String replacement = m.group(0);
             try {
                 ZonedDateTime zdt = ZonedDateTime.parse(dateStr);
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH);
-                replacement = zdt.format(formatter);
+
+                String formatted;
+                if (pattern.equals("dd MMM yyyy")) {
+                    formatted = color + zdt.format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH)) + RESET;
+                } else if (pattern.startsWith("hh")) {
+                    String timePart = color + zdt.format(DateTimeFormatter.ofPattern("hh:mma", Locale.ENGLISH)) + RESET;
+                    String offset = zdt.getOffset().getId();
+                    if (offset.equals("Z")) offset = "+00:00";
+                    formatted = timePart + " " + CYAN + "(" + offset + ")" + RESET;
+                } else {
+                    String timePart = color + zdt.format(DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH)) + RESET;
+                    String offset = zdt.getOffset().getId();
+                    if (offset.equals("Z")) offset = "+00:00";
+                    formatted = timePart + " " + CYAN + "(" + offset + ")" + RESET;
+                }
+
+                replacement = formatted;
             } catch (Exception e) {
-                // jäta muutmata
+                // ignore parse errors
             }
             m.appendReplacement(sb, Matcher.quoteReplacement(replacement));
         }
@@ -188,10 +214,15 @@ public class Prettifier {
 
     private static String cleanWhitespace(String text) {
         text = text.replaceAll("\\v", "\n")
-           .replace("\f", "\n")
-           .replace("\r", "\n");
-
+                .replace("\f", "\n")
+                .replace("\r", "\n");
         text = text.replaceAll("(?m)\\n{3,}", "\n\n");
         return text;
     }
+
+    // Abimeetod, mis eemaldab ANSI värvikoodid failikirjutuseks
+    private static String stripAnsi(String input) {
+        return input.replaceAll("\u001B\\[[;\\d]*m", "");
+    }
 }
+
