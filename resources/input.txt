@@ -1,9 +1,10 @@
-1. D(2022-05-09T08:07Z)
-2. T12(2069-04-24T19:18-02:00)
-3. T12(2080-05-04T14:54Z)
-4. T12(1980-02-17T03:30+11:00)
-5. T12(2029-09-04T03:09Z)
-6. T24(2032-07-17T04:08+13:00)
-7. T24(2084-04-13T17:54Z)
-8. T24(2024-07-23T15:29-11:00)
-9. T24(2042-09-01T21:43Z)
+Your flight departs from #HAJ, and your destination is ##EDDW.
+Your flight departs from #ENOV, and your destination is ##MQN.
+Your flight departs from #RVK, and your destination is ##VAW.
+Your flight departs from #SWIQ, and your destination is ##SBMA.
+Your flight departs from #MEA, and your destination is ##ENRM.
+Your flight departs from #ENSS, and your destination is ##HOV.
+Your flight departs from #ENRA, and your destination is ##MQN.
+Your flight departs from #ENOV, and your destination is ##RVK.
+Your flight departs from #EDDW, and your destination is ##HAJ.
+Your flight departs from #SBME, and your destination is ##MEA.

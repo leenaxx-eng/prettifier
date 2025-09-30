@@ -1,9 +1,10 @@
-1. 09 May 2022
-2. 07:18PM (-02:00)
-3. 02:54PM (+00:00)
-4. 03:30AM (+11:00)
-5. 03:09AM (+00:00)
-6. 04:08 (+13:00)
-7. 17:54 (+00:00)
-8. 15:29 (-11:00)
-9. 21:43 (+00:00)
+Your flight departs from Hannover Airport, and your destination is Bremen Airport.
+Your flight departs from Ørsta-Volda Airport, and your destination is Mo i Rana Airport (Røssvolvoll).
+Your flight departs from Rørvik Airport, and your destination is Vardø Airport.
+Your flight departs from Minaçu Airport, and your destination is João Correa da Rocha Airport.
+Your flight departs from Macaé Airport, and your destination is Rørvik Airport.
+Your flight departs from Vardø Airport, and your destination is Ørsta-Volda Airport.
+Your flight departs from Mo i Rana Airport (Røssvolvoll), and your destination is Mo i Rana Airport (Røssvolvoll).
+Your flight departs from Ørsta-Volda Airport, and your destination is Rørvik Airport.
+Your flight departs from Bremen Airport, and your destination is Hannover Airport.
+Your flight departs from Macaé Airport, and your destination is Macaé Airport.

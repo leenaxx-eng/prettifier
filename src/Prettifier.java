@@ -20,7 +20,7 @@ class Airport {
 
 public class Prettifier {
 
-    // ANSI värvid
+    
     public static final String RESET = "\u001B[0m";
     public static final String RED = "\u001B[31m";
     public static final String GREEN = "\u001B[32m";
@@ -80,13 +80,13 @@ public class Prettifier {
         processedText = cleanWhitespace(processedText);
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(outputPath))) {
-            // Faili kirjutame ilma ANSI värvideta
+        
             bw.write(stripAnsi(processedText));
         } catch (IOException e) {
             System.out.println(RED + "Error writing output file" + RESET);
         }
 
-        // Terminalis kuvame ANSI värvidega
+       
         System.out.println(processedText);
     }
 
@@ -140,32 +140,35 @@ public class Prettifier {
     }
 
     private static String replaceAirportCodes(String text, Map<String, Airport> airportMap) {
-        // Esiteks ICAO koodid (##XXXX)
-        text = replacePattern(text, "\\*##([A-Z]{4})", airportMap, true);
-        text = replacePattern(text, "##([A-Z]{4})", airportMap, false);
+    // Asendame ##ICAO koodid (kõik pikkused)
+    text = replacePattern(text, "##([A-Z0-9]+)", airportMap, false);
+    // Asendame #IATA koodid (kõik pikkused)
+    text = replacePattern(text, "#([A-Z0-9]+)", airportMap, false);
+    // *## ja *# variandid city jaoks
+    text = replacePattern(text, "\\*##([A-Z0-9]+)", airportMap, true);
+    text = replacePattern(text, "\\*#([A-Z0-9]+)", airportMap, true);
 
-        // Siis IATA koodid (#XXX)
-        text = replacePattern(text, "\\*#([A-Z]{3})", airportMap, true);
-        text = replacePattern(text, "#([A-Z]{3})", airportMap, false);
+    return text;
+}
 
-        return text;
+private static String replacePattern(String text, String regex, Map<String, Airport> map, boolean city) {
+    Pattern pattern = Pattern.compile(regex);
+    Matcher matcher = pattern.matcher(text);
+    StringBuffer sb = new StringBuffer();
+
+    while (matcher.find()) {
+        String code = matcher.group(1);
+        Airport a = map.get(code);
+        String replacement = (a != null)
+                ? BOLD + GREEN + (city ? a.city : a.name) + RESET
+                : RED + matcher.group(0) + RESET;
+        matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
     }
 
-    private static String replacePattern(String text, String regex, Map<String, Airport> map, boolean city) {
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(text);
-        StringBuffer sb = new StringBuffer();
-        while (matcher.find()) {
-            String code = matcher.group(1);
-            Airport a = map.get(code);
-            String replacement = (a != null)
-                    ? BOLD + GREEN + (city ? a.city : a.name) + RESET
-                    : RED + matcher.group(0) + RESET;
-            matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
-        }
-        matcher.appendTail(sb);
-        return sb.toString();
-    }
+    matcher.appendTail(sb);
+    return sb.toString();
+}
+
 
     private static String replaceDatesAndTimes(String text) {
         text = replaceDatePattern(text, "D\\(([^)]+)\\)", "dd MMM yyyy", GREEN);
@@ -201,7 +204,7 @@ public class Prettifier {
 
                 replacement = formatted;
             } catch (Exception e) {
-                // ignore parse errors
+              
             }
             m.appendReplacement(sb, Matcher.quoteReplacement(replacement));
         }
@@ -210,7 +213,7 @@ public class Prettifier {
     }
 
     private static String cleanWhitespace(String text) {
-        // Asendab nii tegelikud kontrollmärgid kui ka stringid "\v", "\f", "\r"
+      
         text = text.replaceAll("[\\v\\f\\r]", "\n");
         text = text.replaceAll("\\\\v", "\n")
                    .replaceAll("\\\\f", "\n")
