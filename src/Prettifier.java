@@ -1,32 +1,39 @@
-import java.io.*;
-import java.time.*;
-import java.time.format.*;
-import java.util.*;
-import java.util.regex.*;
-
-class Airport {
-    String name;
-    String city;
-    String iata;
-    String icao;
-
-    public Airport(String name, String city, String iata, String icao) {
-        this.name = name;
-        this.city = city;
-        this.iata = iata;
-        this.icao = icao;
-    }
-}
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Prettifier {
+    public static final String RESET = "\u001b[0m";
+    public static final String RED = "\u001b[31m";
+    public static final String GREEN = "\u001b[32m";
+    public static final String BLUE = "\u001b[34m";
+    public static final String CYAN = "\u001b[36m";
+    public static final String BOLD = "\u001b[1m";
 
-    
-    public static final String RESET = "\u001B[0m";
-    public static final String RED = "\u001B[31m";
-    public static final String GREEN = "\u001B[32m";
-    public static final String BLUE = "\u001B[34m";
-    public static final String CYAN = "\u001B[36m";
-    public static final String BOLD = "\u001B[1m";
+    // Airport on nüüd sisemine staatiline klass
+    private static class Airport {
+        String name;
+        String city;
+        String iata;
+        String icao;
+
+        public Airport(String name, String city, String iata, String icao) {
+            this.name = name;
+            this.city = city;
+            this.iata = iata;
+            this.icao = icao;
+        }
+    }
 
     public static void main(String[] args) {
         if (args.length == 1 && args[0].equals("-h")) {
@@ -80,13 +87,11 @@ public class Prettifier {
         processedText = cleanWhitespace(processedText);
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(outputPath))) {
-        
             bw.write(stripAnsi(processedText));
         } catch (IOException e) {
             System.out.println(RED + "Error writing output file" + RESET);
         }
 
-       
         System.out.println(processedText);
     }
 
@@ -97,8 +102,9 @@ public class Prettifier {
 
     private static Map<String, Airport> loadAirportLookup(File airportFile) throws Exception {
         Map<String, Airport> map = new HashMap<>();
+        BufferedReader br = new BufferedReader(new FileReader(airportFile));
 
-        try (BufferedReader br = new BufferedReader(new FileReader(airportFile))) {
+        try {
             String header = br.readLine();
             if (header == null) throw new Exception("No header");
 
@@ -118,8 +124,8 @@ public class Prettifier {
                 throw new Exception("Malformed header");
             }
 
-            String line;
             int rowNum = 1;
+            String line;
             while ((line = br.readLine()) != null) {
                 rowNum++;
                 String[] parts = line.split(",");
@@ -134,41 +140,38 @@ public class Prettifier {
                 map.put(airport.iata, airport);
                 map.put(airport.icao, airport);
             }
+        } finally {
+            br.close();
         }
 
         return map;
     }
 
     private static String replaceAirportCodes(String text, Map<String, Airport> airportMap) {
-    // Asendame ##ICAO koodid (kõik pikkused)
-    text = replacePattern(text, "##([A-Z0-9]+)", airportMap, false);
-    // Asendame #IATA koodid (kõik pikkused)
-    text = replacePattern(text, "#([A-Z0-9]+)", airportMap, false);
-    // *## ja *# variandid city jaoks
-    text = replacePattern(text, "\\*##([A-Z0-9]+)", airportMap, true);
-    text = replacePattern(text, "\\*#([A-Z0-9]+)", airportMap, true);
-
-    return text;
-}
-
-private static String replacePattern(String text, String regex, Map<String, Airport> map, boolean city) {
-    Pattern pattern = Pattern.compile(regex);
-    Matcher matcher = pattern.matcher(text);
-    StringBuffer sb = new StringBuffer();
-
-    while (matcher.find()) {
-        String code = matcher.group(1);
-        Airport a = map.get(code);
-        String replacement = (a != null)
-                ? BOLD + GREEN + (city ? a.city : a.name) + RESET
-                : RED + matcher.group(0) + RESET;
-        matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
+        text = replacePattern(text, "##([A-Z0-9]+)", airportMap, false);
+        text = replacePattern(text, "#([A-Z0-9]+)", airportMap, false);
+        text = replacePattern(text, "\\*##([A-Z0-9]+)", airportMap, true);
+        text = replacePattern(text, "\\*#([A-Z0-9]+)", airportMap, true);
+        return text;
     }
 
-    matcher.appendTail(sb);
-    return sb.toString();
-}
+    private static String replacePattern(String text, String regex, Map<String, Airport> map, boolean city) {
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(text);
+        StringBuffer sb = new StringBuffer();
 
+        while (matcher.find()) {
+            String code = matcher.group(1);
+            Airport a = map.get(code);
+            String replacement = (a != null)
+                    ? BOLD + GREEN + (city ? a.city : a.name) + RESET
+                    : RED + matcher.group(0) + RESET;
+            matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
+        }
+
+        matcher.appendTail(sb);
+        return sb.toString();
+    }
 
     private static String replaceDatesAndTimes(String text) {
         text = replaceDatePattern(text, "D\\(([^)]+)\\)", "dd MMM yyyy", GREEN);
@@ -186,7 +189,6 @@ private static String replacePattern(String text, String regex, Map<String, Airp
             String replacement = m.group(0);
             try {
                 ZonedDateTime zdt = ZonedDateTime.parse(dateStr);
-
                 String formatted;
                 if (pattern.equals("dd MMM yyyy")) {
                     formatted = color + zdt.format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH)) + RESET;
@@ -201,10 +203,9 @@ private static String replacePattern(String text, String regex, Map<String, Airp
                     if (offset.equals("Z")) offset = "+00:00";
                     formatted = timePart + " " + CYAN + "(" + offset + ")" + RESET;
                 }
-
                 replacement = formatted;
             } catch (Exception e) {
-              
+                // ignore parse errors
             }
             m.appendReplacement(sb, Matcher.quoteReplacement(replacement));
         }
@@ -213,16 +214,16 @@ private static String replacePattern(String text, String regex, Map<String, Airp
     }
 
     private static String cleanWhitespace(String text) {
-      
         text = text.replaceAll("[\\v\\f\\r]", "\n");
         text = text.replaceAll("\\\\v", "\n")
                    .replaceAll("\\\\f", "\n")
                    .replaceAll("\\\\r", "\n");
         text = text.replaceAll("(?m)\\n{3,}", "\n\n");
+        text = text.replaceAll("\\n+$", "\n"); // eemalda faililõpu liigsed tühjad read
         return text;
     }
 
     private static String stripAnsi(String input) {
-        return input.replaceAll("\u001B\\[[;\\d]*m", "");
+        return input.replaceAll("\u001b\\[[;\\d]*m", "");
     }
 }
