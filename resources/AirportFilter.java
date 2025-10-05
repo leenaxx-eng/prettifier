@@ -6,7 +6,6 @@ public class AirportFilter {
         String inputFile = "airport-lookup.csv";
         String outputFile = "airport-lookup-errors.csv";
 
-        // mustrid vigaste sümbolite jaoks
         String badChars = "�?";
 
         try (BufferedReader reader = Files.newBufferedReader(Paths.get(inputFile));
@@ -14,12 +13,12 @@ public class AirportFilter {
 
             String header = reader.readLine();
             if (header != null) {
-                writer.println(header); // kirjutame päise uude faili
+                writer.println(header); 
             }
 
             String line;
             while ((line = reader.readLine()) != null) {
-                // jagame CSV rea veergudeks (lihtsustatud, eeldab et jutumärke pole sees)
+            
                 String[] parts = line.split(",", -1);
 
                 if (parts.length >= 3) { 

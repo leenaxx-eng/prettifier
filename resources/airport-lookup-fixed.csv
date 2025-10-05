@@ -2741,7 +2741,7 @@ Pingtung North Airport,TW,Pingtung,RCSQ,PIF,"120.48200225830078, 22.700199127197
 Taipei Songshan Airport,TW,Taipei City,RCSS,TSA,"121.552001953125, 25.069400787353516"
 Taiwan Taoyuan International Airport,TW,Taipei,RCTP,TPE,"121.233002, 25.0777"
 Hualien Airport,TW,Hualien City,RCYU,HUN,"121.61799621582031, 24.023099899291992"
-Narita International Airport,JP,Tokyo / Narita,RJAA,NRT,"140.386002, 35.764702"
+Narita International Airport,JP,Tokyo/Narita,RJAA,NRT,"140.386002, 35.764702"
 Matsumoto Airport,JP,Matsumoto,RJAF,MMJ,"137.92300415039062, 36.16680145263672"
 Ibaraki Airport / JASDF Hyakuri Air Base,JP,Omitama,RJAH,IBR,"140.414993, 36.181099"
 Kansai International Airport,JP,Osaka,RJBB,KIX,"135.24400329589844, 34.42729949951172"
@@ -2812,7 +2812,7 @@ JMSDF Atsugi Air Base / Naval Air Facility Atsugi,JP,Ayase / Yamato,RJTA,NJA,"13
 Hachijojima Airport,JP,Hachijojima,RJTH,HAC,"139.785995483, 33.1150016785"
 Oshima Airport,JP,Izu Oshima,RJTO,OIM,"139.36000061, 34.782001495399996"
 Miyakejima Airport,JP,Miyakejima,RJTQ,MYE,"139.559997559, 34.073600769"
-Tokyo Haneda International Airport,JP,"Ota, Tokyo",RJTT,HND,"139.779999, 35.552299"
+Tokyo Haneda International Airport,JP,Ota (Tokyo),RJTT,HND,"139.779999, 35.552299"
 Yokota Air Base,JP,Fussa,RJTY,OKO,"139.34800720214844, 35.74850082397461"
 Muan International Airport,KR,Piseo-ri (Muan),RKJB,MWX,"126.382814, 34.991406"
 Gwangju Airport,KR,Gwangju,RKJJ,KWJ,"126.805444, 35.123173"
@@ -3283,7 +3283,7 @@ Gustaf III Airport,BL,Gustavia,TFFJ,SBH,"-62.84360122680664, 17.904399871826172"
 Les Bases Airport,GP,Grand Bourg,TFFM,GBJ,"-61.27000045776367, 15.86870002746582"
 Pointe-à-Pitre Le Raizet,GP,Pointe-à-Pitre,TFFR,PTP,"-61.5318, 16.2653"
 Point Salines International Airport,GD,Saint George's,TGPY,GND,"-61.78620147705078, 12.004199981689453"
-Cyril E. King Airport,VI,"Charlotte Amalie, Harry S. Truman Airport",TIST,STT,"-64.97339630126953, 18.337299346923828"
+Cyril E. King Airport,VI,Charlotte Amalie (Harry S. Truman Airport),TIST,STT,"-64.97339630126953, 18.337299346923828"
 Henry E Rohlsen Airport,VI,Christiansted,TISX,STX,"-64.79859924316406, 17.701900482177734"
 Antonio Nery Juarbe Pol Airport,PR,Arecibo,TJAB,ARE,"-66.6753005981, 18.4500007629"
 Rafael Hernandez Airport,PR,Aguadilla,TJBQ,BQN,"-67.12940216064453, 18.49489974975586"
@@ -3916,20 +3916,7 @@ Beijing Daxing International Airport,CN,Beijing,ZBAD,PKX,"116.41092, 39.509945"
 Chengde Puning Airport,CN,Chengde,ZBCD,CDE,"118.073889, 41.1225"
 Chifeng Airport,CN,Chifeng,ZBCF,CIF,"118.90799713134766, 42.23500061035156"
 Qinhuangdao Beidaihe Airport,CN,Qinhuangdao,ZBDH,BPE,"119.058889, 39.666389"
-Ordos Ejin Horo Airport,CN,Ordos,ZBDS,DSN,"109.861388889, 39.49"Your flight departs from #ENKB, and your destination is ##ENKR.
-Your flight departs from #ENLK, and your destination is ##ENMH.
-Your flight departs from #ENML, and your destination is ##ENNA.
-Your flight departs from #ENNK, and your destination is ##ENNO.
-Your flight departs from #ENOL, and your destination is ##ENOV.
-Your flight departs from #ENRA, and your destination is ##ENRM.
-Your flight departs from #ENRO, and your destination is ##ENRY.
-Your flight departs from #ENSB, and your destination is ##ENSH.
-Your flight departs from #ENSK, and your destination is ##ENSN.
-Your flight departs from #ENSO, and your destination is ##ENSR.
-Your flight departs from #ENSS, and your destination is ##ENST.
-Your flight departs from #ENTC, and your destination is ##ENTO.
-Your flight departs from #ENVA, and your destination is ##ENVD.
-
+Ordos Ejin Horo Airport,CN,Ordos,ZBDS,DSN,"109.861388889, 39.49"
 Erenhot Saiwusu International Airport,CN,Erenhot,ZBER,ERL,"112.096667, 43.4225"
 Arxan Yi'ershi Airport,CN,Arxan,ZBES,YIE,"119.9117, 47.3106"
 Handan Airport,CN,Handan,ZBHD,HDG,"114.425555556, 36.5258333333"
