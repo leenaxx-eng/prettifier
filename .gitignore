@@ -1,0 +1,2 @@
+# Ignoreeri kõik Java kompileeritud failid
+*.class
