@@ -1,45 +1,5 @@
-Flight            booked:
-#TLL to                   ##KLAX
-#LAX to *#TLL
-#LHR TO *#LHR
+aaaaaaaaaa
 
 
 
-FROM the Lake Charles Regional Airport to #KLBB                  
-FROM the Lake Charles Regional Airport to ##KLAX in *#LAX        
-
-
-
-
-
-          (blank line with spaces)             
-                (blank line with tabs)	                
-
-Contact *#LHR office if questions
-Contact #LHR office if questions
-
-#LHR TO *#LHR
-*#LHR TO #LHR
-#LHR TO *#LHR
-
-Flight from #LAX to ##EGLL
-Departure: D(2023-09-18T15:30-07:00)
-Time: T12(2023-09-18T15:30-07:00)
-
-Return flight from ##EGLL to #LAX
-Departure: D(2023-09-19T10:45+01:00)
-Time: T24(2023-09-19T10:45+01:00)
-
-Some invalid formats to test error handling:
-#XYZ (non-existent IATA code)
-##XXXX (non-existent ICAO code)
-D(invalid-date)
-T12(invalid-time)
-T24(invalid-time)
-T13(invalid-time)
-T1(invalid-time)
-Time: T14(20532-09-19T10:45-01:00)
-Time: T24(2023-09-19T10:45ZZ)
-
-
-End of the file\r\n\n \n\n
+aaaaaaaaaaaaaa
