@@ -116,8 +116,8 @@ public class Prettifier {
         text = text.replaceAll("[\\r\\f\\v]", "\n");
         text = text.replaceAll("\\\\r|\\\\f|\\\\v|\\\\n", "\n");
 
-        // 2️⃣ Piira järjestikuseid tühje ridu max ühele
-        text = text.replaceAll("\\n{2,}", "\n");
+        // 2️⃣ Piira järjestikuseid tühje ridu max kahele
+      text = text.replaceAll("\\n{3,}", "\n\n");
 
         // 3️⃣ Eemalda tühikud ja tabid ridade lõpus
         String[] lines = text.split("\n");
