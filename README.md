@@ -1,29 +1,87 @@
-Itinerary Prettifier
+# ✈️ Itinerary Prettifier
 
-Itinerary Prettifier is a command-line tool designed to convert raw flight itineraries into customer-friendly, readable formats. It is especially useful for travel agencies like Anywhere Holidays where administrators receive text-based flight itineraries that are not suitable for direct customer delivery.
+[![Java](https://img.shields.io/badge/Language-Java-blue)](https://www.java.com/)  
+[![License](https://img.shields.io/badge/License-None-lightgrey)]()  
 
-Features
+**Itinerary Prettifier** is a command-line tool that converts raw flight itineraries into customer-friendly formats. Perfect for travel agencies like *Anywhere Holidays*.
 
-Converts IATA and ICAO airport codes into readable airport names or city names.
+---
 
-Reformats dates and times into customer-friendly formats.
+## 🌟 Features
 
-Dates: D(2007-04-05T12:30−02:00) → 05 Apr 2007
+- Converts **IATA (#XXX)** and **ICAO (##XXXX)** airport codes into airport or city names (`*#XXX` → city).
+- Reformats ISO dates and times:
+  - `D(...)` → `DD MMM YYYY` (e.g., `14 Oct 2025`)
+  - `T12(...)` → `hh:mma (±HH:MM)` (12-hour)
+  - `T24(...)` → `HH:mm (±HH:MM)` (24-hour)
+- Cleans vertical whitespace (`\r`, `\f`, `\v`) and trims consecutive blank lines.
+- Terminal output is **color-coded**:
+  - **Green & bold** → Airport names/cities
+  - **Green** → Dates
+  - **Blue** → Times
+  - **Cyan** → Time offsets
+  - **Red** → Missing/invalid codes
+- Supports dynamic CSV column ordering.
 
-12-hour times: T12(2007-04-05T12:30−02:00) → 12:30PM (-02:00)
+---
 
-24-hour times: T24(2007-04-05T12:30−02:00) → 12:30 (-02:00)
+## 📦 Installation
 
-Handles vertical whitespace characters (\r, \f, \v) and normalizes them into new lines.
+Clone and compile:
 
-Cleans consecutive blank lines (max two) and trims trailing whitespace.
+```bash
+git clone https://your-gitea-instance/username/itinerary-prettifier.git
+cd itinerary-prettifier
+javac Prettifier.java AirportUtils.java DateTimeUtils.java Colors.java Airport.java
 
-Error handling for missing files, malformed data, or incorrect arguments.
+🚀 Usage
 
-Supports dynamic column ordering in the airport lookup CSV.
+java Prettifier ./input.txt ./output.txt ./airport-lookup.csv
 
-Optional color-coded output for improved readability in the terminal.
+Help:
 
-Installation
+java Prettifier -h
 
-Compile the project using javac:
+🛫 Airport Code Examples
+Input	Output
+#LAX	Los Angeles International Airport
+##EGLL	London Heathrow Airport
+*#LHR	London
+⏱ Date & Time Examples
+Input	Output
+D(2025-10-14T12:30Z)	14 Oct 2025
+T12(2025-10-14T12:30Z)	12:30PM (+00:00)
+T24(2025-10-14T12:30Z)	12:30 (+00:00)
+⚠️ Error Handling
+
+    Wrong arguments → prints usage
+
+    Missing input → Input not found
+
+    Missing CSV → Airport lookup not found
+
+    Malformed CSV → Airport lookup malformed
+
+    Output file never overwritten on error
+
+🔹 Demo (Terminal Output)
+
+Example with colors:
+
+Flight from Los Angeles International Airport to London Heathrow Airport on 14 Oct 2025
+Departure 12:30PM (+00:00)
+
+🗂 Workflow Diagram
+
+Input File (.txt)
+       │
+       ▼
+  Prettifier CLI
+       │
+       ├─ Replace airport codes (# / ## / *#)
+       ├─ Format dates & times (D / T12 / T24)
+       ├─ Clean whitespace & blank lines
+       └─ Colorize output for terminal
+       │
+       ▼
+Output File (.txt)
