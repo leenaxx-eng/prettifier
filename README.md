@@ -11,9 +11,10 @@
 
 - Converts **IATA (#XXX)** and **ICAO (##XXXX)** airport codes into airport or city names (`*#XXX` → city).
 - Reformats ISO dates and times:
-  - `D(...)` → `DD MMM YYYY` (e.g., `14 Oct 2025`)
-  - `T12(...)` → `hh:mma (±HH:MM)` (12-hour)
-  - `T24(...)` → `HH:mm (±HH:MM)` (24-hour)
+  - `D(2022-05-09T08:07Z)` -> `09 May 2022`
+  - `T12(2069-04-24T19:18-02:00)` -> `07:18PM (-02:00)`
+  - `T24(2032-07-17T04:08+13:00)` -> `04:08 (+13:00)`
+  
 - Cleans vertical whitespace (`\r`, `\f`, `\v`) and trims consecutive blank lines.
 - Terminal output is **color-coded**:
   - **Green & bold** → Airport names/cities
