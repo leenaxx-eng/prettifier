@@ -40,36 +40,31 @@ Help:
 
 ## 🛫 Airport Code Examples
 
--`Input`	`Output`
--`#LAX`     `Los Angeles International Airport`
--`##EGLL`	`London Heathrow Airport`
--`*#LHR`	`London`
+`#LAX`     -> `Los Angeles International Airport`  
+`##EGLL`   -> `London Heathrow Airport`  
+`*#LHR`    -> `London`  
 
 ## ⏱ Date & Time Examples
 
-`Input`                     `Output`
-`D(2025-10-14T12:30Z)`	    `14 Oct 2025`
-`T12(2025-10-14T12:30Z)`	`12:30PM (+00:00)`
-`T24(2025-10-14T12:30Z)`	`12:30 (+00:00)`
+`D(2022-05-09T08:07Z)` -> `09 May 2022`  
+`T12(2069-04-24T19:18-02:00)` -> `07:18PM (-02:00)`  
+`T24(2032-07-17T04:08+13:00)` -> `04:08 (+13:00)`  
+
 
 ## ⚠️ Error Handling
 
-    Wrong arguments → prints usage
+`Wrong arguments` → `prints usage`  
+`Missing input` → `Input not found` 
+`Missing CSV`  → `Airport lookup not found`  
+`Malformed CSV`  → ` Airport lookup malformed`  
+`Output file never overwritten on error`  
 
-    Missing input → Input not found
+## 🔹 Demo (Terminal Output)
 
-    Missing CSV → Airport lookup not found
+Flight from ` Los Angeles International Airport`  to` London Heathrow Airport`  on ` 14 Oct 2025`  
+Departure ` 12:30PM ` ` (+00:00)`  
 
-    Malformed CSV → Airport lookup malformed
 
-    Output file never overwritten on error
-
-🔹 Demo (Terminal Output)
-
-Example with colors:
-
-Flight from Los Angeles International Airport to London Heathrow Airport on 14 Oct 2025
-Departure 12:30PM (+00:00)
 
 ## 🗂 Workflow Diagram
 
