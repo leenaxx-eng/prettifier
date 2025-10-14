@@ -26,10 +26,6 @@
 
 ---
 
-## 📦 Installation
-
-Clone and compile:
-
 ## 🚀 Usage
 
 `java Prettifier ./input.txt ./output.txt ./airport-lookup.csv`
