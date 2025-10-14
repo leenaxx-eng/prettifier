@@ -40,17 +40,17 @@ Help:
 
 ## 🛫 Airport Code Examples
 
-`Input	Output`
-`#LAX	Los Angeles International Airport`
-`##EGLL	London Heathrow Airport`
-`*#LHR	London`
+-`Input`	`Output`
+-`#LAX`     `Los Angeles International Airport`
+-`##EGLL`	`London Heathrow Airport`
+-`*#LHR`	`London`
 
 ## ⏱ Date & Time Examples
 
-`Input	Output`
-`D(2025-10-14T12:30Z)	14 Oct 2025`
-`T12(2025-10-14T12:30Z)	12:30PM (+00:00)`
-`T24(2025-10-14T12:30Z)	12:30 (+00:00)`
+`Input`                     `Output`
+`D(2025-10-14T12:30Z)`	    `14 Oct 2025`
+`T12(2025-10-14T12:30Z)`	`12:30PM (+00:00)`
+`T24(2025-10-14T12:30Z)`	`12:30 (+00:00)`
 
 ## ⚠️ Error Handling
 
