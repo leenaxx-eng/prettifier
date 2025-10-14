@@ -70,14 +70,14 @@ public class Prettifier {
         // Teksti töötlemine
         String processedText = inputText.toString();
 
-        // 1️⃣ Konverteeri kõik vertikaalsed whitespace märgid (\r, \f, \v, \n) uueks realõpuks
+        // Konverteeri kõik vertikaalsed whitespace märgid (\r, \f, \v, \n) uueks realõpuks
         processedText = replaceSpecialSymbolsWithNewlines(processedText);
 
-        // 2️⃣ Asenda lennujaamad ja kuupäevad
+        // Asenda lennujaamad ja kuupäevad
         processedText = AirportUtils.replaceAirportCodes(processedText, airportMap);
         processedText = DateTimeUtils.replaceDatesAndTimes(processedText);
 
-        // 3️⃣ Puhasta tühjad read ja space/tab
+        // Puhasta tühjad read ja space/tab
         processedText = cleanWhitespace(processedText);
         processedText = fixCommas(processedText);
 
