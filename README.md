@@ -22,7 +22,6 @@
   - **Blue** → Times
   - **Cyan** → Time offsets
   - **Red** → Missing/invalid codes
-- Supports dynamic CSV column ordering.
 - **Dynamic CSV Column Support**  
   The airport lookup CSV can have columns in any order.
 ---
@@ -57,19 +56,19 @@ Help:
 `Output file never overwritten on error`  
 
 ## 📄 Input File Examples
-
+<pre>
 Your flight departs from #HAJ, and your destination is ##EDDW.
 Flight booked: #LAX to *#TLL
 Departure: D(2023-09-18T15:30-07:00)
 Time: T12(2023-09-18T15:30-07:00)
-
+<pre>
 ## 📄 Output File Examples
-
+<pre>
 Your flight departs from Hannover Airport, and your destination is Bremen Airport.
 Flight booked: Los Angeles International Airport to Tallinn
 Departure: 18 Sep 2023
 Time: 03:30PM (-07:00)
-
+<pre>
 
 In terminal, airport names will appear green & bold, dates in blue, and times in blue.
 ## 🗂 Workflow Diagram
