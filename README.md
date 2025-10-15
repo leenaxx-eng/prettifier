@@ -11,9 +11,9 @@
 
 - Converts **IATA (#XXX)** and **ICAO (##XXXX)** airport codes into airport or city names (`*#XXX` → city).
 - Reformats ISO dates and times:
-  - `D(2022-05-09T08:07Z)` -> `09 May 2022`
-  - `T12(2069-04-24T19:18-02:00)` -> `07:18PM (-02:00)`
-  - `T24(2032-07-17T04:08+13:00)` -> `04:08 (+13:00)`
+  - `D(2022-05-09T08:07Z)` → `09 May 2022`
+  - `T12(2069-04-24T19:18-02:00)` → `07:18PM (-02:00)`
+  - `T24(2032-07-17T04:08+13:00)` → `04:08 (+13:00)`
 
 - Cleans vertical whitespace (`\r`, `\f`, `\v`) and trims consecutive blank lines.
 - Terminal output is **color-coded**:
@@ -36,15 +36,15 @@ Help:
 
 ## 🛫 Airport Code Examples
 
-`#LAX`     -> `Los Angeles International Airport`  
-`##EGLL`   -> `London Heathrow Airport`  
-`*#LHR`    -> `London`  
+`#LAX`     → `Los Angeles International Airport`  
+`##EGLL`   → `London Heathrow Airport`  
+`*#LHR`    → `London`  
 
 ## ⏱ Date & Time Examples
 
-`D(2022-05-09T08:07Z)` -> `09 May 2022`  
-`T12(2069-04-24T19:18-02:00)` -> `07:18PM (-02:00)`  
-`T24(2032-07-17T04:08+13:00)` -> `04:08 (+13:00)`  
+`D(2022-05-09T08:07Z)` → `09 May 2022`  
+`T12(2069-04-24T19:18-02:00)` → `07:18PM (-02:00)`  
+`T24(2032-07-17T04:08+13:00)` → `04:08 (+13:00)`  
 
 
 ## ⚠️ Error Handling
@@ -62,7 +62,7 @@ Departure ` 12:30PM ` ` (+00:00)`
 
 
 ## 🗂 Workflow Diagram
-
+<pre>
 `Input File (.txt)`
        `│`
       ` ▼`
@@ -75,3 +75,4 @@ Departure ` 12:30PM ` ` (+00:00)`
       ` │`
       ` ▼`
 `Output File (.txt)`
+<pre>
