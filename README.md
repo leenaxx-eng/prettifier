@@ -53,7 +53,8 @@ Help:
 `Missing input` → `Input not found`  
 `Missing CSV`  → `Airport lookup not found`  
 `Malformed CSV`  → ` Airport lookup malformed`  
-`Output file never overwritten on error`  
+
+Output file never overwritten on error.  
 
 ## 📄 Input File Examples
 
