@@ -1,10 +1,10 @@
 Flight booked:
 Lennart Meri Tallinn Airport to Los Angeles International Airport
 Pärnu Airport to Tallinn
-London Heathrow Airport TO London
+London Heathrow Airport to London
 
-FROM Łódź Władysław Reymont Airport to Jönköping Airport
-FROM Ørsta-Volda Airport to Los Angeles International Airport in Los Angeles
+From Łódź Władysław Reymont Airport to Jönköping Airport
+From Ørsta-Volda Airport to Los Angeles International Airport in Los Angeles
 
 (blank line with spaces)
 (blank line with tabs)
