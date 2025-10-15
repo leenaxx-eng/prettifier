@@ -64,15 +64,4 @@ Departure ` 12:30PM ` ` (+00:00)`
 
 ## 🗂 Workflow Diagram
 
-Input File (.txt)
-       │
-       ▼
-  Prettifier CLI
-       │
-       ├─ Replace airport codes (# / ## / *#)
-       ├─ Format dates & times (D / T12 / T24)
-       ├─ Clean whitespace & blank lines
-       └─ Colorize output for terminal
-       │
-       ▼
-Output File (.txt)
+<pre> ```text Input File (.txt) │ ▼ Prettifier CLI │ ├─ Replace airport codes (# / ## / *#) ├─ Format dates & times (D / T12 / T24) ├─ Clean whitespace & blank lines └─ Colorize output for terminal │ ▼ Output File (.txt) ``` </pre>
