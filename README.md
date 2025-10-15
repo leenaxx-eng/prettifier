@@ -69,7 +69,7 @@ Help:
 `Departure: 18 Sep 2023`  
 `Time: 03:30PM (-07:00)`  
 
-In terminal, airport names will appear green & bold, dates in blue, and times in blue.
+In terminal, airport names will appear green & bold, dates in blue, and times in cyan.
 
 ## 🗂 Workflow Diagram
 
