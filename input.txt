@@ -1,12 +1,12 @@
 Flight            booked:
 #TLL to                   ##KLAX
 #EPU to *#TLL
-#LHR TO *#LHR
+#LHR to *#LHR
 
  
 
-FROM #EPLL to #JKG                 
-FROM #HOV to ##KLAX in *#LAX        
+From #EPLL to #JKG                 
+From #HOV to ##KLAX in *#LAX        
 
 
 
