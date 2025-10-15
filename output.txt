@@ -1,12 +1,44 @@
-Passenger: John Smith
-Flight: Lennart Meri Tallinn Airport -> London Heathrow Airport
-Date: 15 Oct 2025
-Departure: 05:30 (+03:00)
-Arrival: 07:00AM (+01:00)
-Notes: Please arrive 2 hours early.
+Flight booked:
+Lennart Meri Tallinn Airport to Los Angeles International Airport
+Pärnu Airport to Tallinn
+London Heathrow Airport TO London
 
-Connecting flight: Los Angeles International Airport -> Sydney
-Layover: 15:30 (+00:00)
-Arrival: 06:30 (+11:00)
+FROM Łódź Władysław Reymont Airport to Jönköping Airport
+FROM Ørsta-Volda Airport to Los Angeles International Airport in Los Angeles
 
-Tallinn is a nice airport!
+(blank line with spaces)
+(blank line with tabs)
+
+Contact London office if questions
+Contact London Heathrow Airport office if questions
+
+N'Gaoundéré Airport TO London
+London TO London Heathrow Airport
+Biała Podlaska Airfield TO London
+
+Flight from Los Angeles International Airport to Umeå Airport
+Departure: 18 Sep 2023
+Time: 03:30PM (-07:00)
+
+Return flight from London Heathrow Airport to Los Angeles International Airport
+Departure: 19 Sep 2023
+Time: 10:45 (+01:00)
+
+Some invalid formats to test error handling:
+#XYZ (non-existent IATA code)
+##XXXX (non-existent ICAO code)
+D(invalid-date)
+T12(invalid-time)
+T24(invalid-time)
+T13(invalid-time)
+T1(invalid-time)
+Time: T14(20532-09-19T10:45-01:00)
+Time: T24(2023-09-19T10:45ZZ)
+
+1. 09 May 2022
+2. 07:18PM (-02:00)
+3. 02:54PM (+00:00)
+6. 04:08 (+13:00)
+7. 17:54 (+00:00)
+
+End of the file

@@ -3,23 +3,16 @@ import java.util.Map;
 
 public class Prettifier {
 
-    // ANSI värvid
-    public static final String RESET = "\u001b[0m";
-    public static final String RED = "\u001b[31m";
-    public static final String GREEN = "\u001b[32m";
-    public static final String BLUE = "\u001b[34m";
-    public static final String CYAN = "\u001b[36m";
-    public static final String BOLD = "\u001b[1m";
-
     public static void main(String[] args) {
 
-        // Kui kasutaja küsib abi
+       
+        // If the user passes "-h", print usage instructions and exit
         if (args.length == 1 && args[0].equals("-h")) {
             printUsage();
             return;
         }
 
-        // Kontrolli argumendi arvu
+        // Require exactly 3 arguments: input file, output file, airport lookup file
         if (args.length != 3) {
             printUsage();
             return;
@@ -29,112 +22,129 @@ public class Prettifier {
         String outputPath = args[1];
         String airportLookupPath = args[2];
 
+        
+        // File existence checks
+       
         File inputFile = new File(inputPath);
         if (!inputFile.exists()) {
-            System.out.println(RED + "Input not found" + RESET);
+            System.out.println(Colors.RED + "Input file not found" + Colors.RESET);
             return;
         }
 
         File airportFile = new File(airportLookupPath);
         if (!airportFile.exists()) {
-            System.out.println(RED + "Airport lookup not found" + RESET);
+            System.out.println(Colors.RED + "Airport lookup file not found" + Colors.RESET);
             return;
         }
 
-        // Laadi airport andmed
+    
+        // Load airport lookup data
+        
         Map<String, Airport> airportMap;
         try {
             airportMap = AirportUtils.loadAirportLookup(airportFile);
         } catch (Exception e) {
-            System.out.println(RED + "Airport lookup malformed" + RESET);
+            System.out.println(Colors.RED + "Airport lookup malformed" + Colors.RESET);
             return;
         }
 
-        // Loe ja puhasta sisendfail
+        
+        //  Read and clean input file
+       
         StringBuilder inputText = new StringBuilder();
         try (BufferedReader br = new BufferedReader(new FileReader(inputFile))) {
             String line;
             while ((line = br.readLine()) != null) {
+                // Split line by commas
                 String[] parts = line.split(",");
                 for (int i = 0; i < parts.length; i++) {
+                    // Trim whitespace at start/end and collapse multiple spaces to single space
                     parts[i] = parts[i].trim().replaceAll("\\s+", " ");
                 }
-                String cleanedLine = String.join(",", parts);
-                inputText.append(cleanedLine).append("\n");
+                // Recombine parts and append newline
+                inputText.append(String.join(",", parts)).append("\n");
             }
         } catch (IOException e) {
-            System.out.println(RED + "Error reading input file" + RESET);
+            System.out.println(Colors.RED + "Error reading input file" + Colors.RESET);
             return;
         }
 
-        // Teksti töötlemine
-        String processedText = inputText.toString();
-
-        // Konverteeri kõik vertikaalsed whitespace märgid (\r, \f, \v, \n) uueks realõpuks
-        processedText = replaceSpecialSymbolsWithNewlines(processedText);
-
-        // Asenda lennujaamad ja kuupäevad
+      
+        //  Process text
+     
+        // Normalize whitespace (control characters, trailing spaces, etc.)
+        String processedText = normalizeWhitespace(inputText.toString());
+        // Replace airport codes with full names using the loaded airport map
         processedText = AirportUtils.replaceAirportCodes(processedText, airportMap);
+        // Replace any date/time placeholders with formatted values
         processedText = DateTimeUtils.replaceDatesAndTimes(processedText);
-
-        // Puhasta tühjad read ja space/tab
-        processedText = cleanWhitespace(processedText);
+        // Fix missing spaces after commas
         processedText = fixCommas(processedText);
 
-        // Kirjuta faili (ANSI koodid eemaldatud)
+        
+        //  Write output to file
+       
+        // Strip ANSI colors for file output
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(outputPath))) {
             bw.write(stripAnsi(processedText));
         } catch (IOException e) {
-            System.out.println(RED + "Error writing output file" + RESET);
+            System.out.println(Colors.RED + "Error writing output file" + Colors.RESET);
         }
 
-        // Trüki konsooli
+        //  Print processed text to console
+       
         System.out.println(processedText);
     }
 
+    // Print program usage instructions
     private static void printUsage() {
-        System.out.println(CYAN + "itinerary usage:" + RESET);
+        System.out.println(Colors.CYAN + "itinerary usage:" + Colors.RESET);
         System.out.println("java Prettifier ./input.txt ./output.txt ./airport-lookup.csv");
     }
 
-    // =========================
-    // Tekstiga seotud utiliitmeetodid
-    // =========================
 
-    private static String replaceSpecialSymbolsWithNewlines(String inputLine) {
-        inputLine = inputLine.replaceAll("\\r", "\n");
-        inputLine = inputLine.replaceAll("\\f", "\n");
-        inputLine = inputLine.replaceAll("\\v", "\n");
-        inputLine = inputLine.replaceAll("\\n", "\n");
-        return inputLine;
-    }
 
-    private static String cleanWhitespace(String text) {
+    /**
+     * normalizeWhitespace:
+     * - Converts control characters (\r, \f, \v, \n) to a single newline
+     * - Limits consecutive empty lines to a maximum of 2
+     * - Removes trailing spaces and tabs from each line
+     * - Removes trailing empty lines at the end of the text
+     */
+    private static String normalizeWhitespace(String text) {
         if (text == null || text.isEmpty()) return "";
 
-        // 1️⃣ Asenda control characters uueks realõpuks
+        // Replace control characters with newline
         text = text.replaceAll("[\\r\\f\\v]", "\n");
         text = text.replaceAll("\\\\r|\\\\f|\\\\v|\\\\n", "\n");
 
-        // 2️⃣ Piira järjestikuseid tühje ridu max kahele
-      text = text.replaceAll("\\n{3,}", "\n\n");
+        // Limit consecutive newlines to a maximum of 2
+        text = text.replaceAll("\\n{3,}", "\n\n");
 
-        // 3️⃣ Eemalda tühikud ja tabid ridade lõpus
-        String[] lines = text.split("\n");
+        // Remove trailing spaces/tabs from each line
         StringBuilder sb = new StringBuilder();
-        for (String line : lines) {
+        for (String line : text.split("\n")) {
             sb.append(line.replaceAll("[ \\t]+$", "")).append("\n");
         }
 
-        // 4️⃣ Eemalda lõpus kõik tühjad read
+        // Remove any empty lines at the end
         return sb.toString().replaceAll("(\\n\\s*)+$", "");
     }
 
+    /**
+     * fixCommas:
+     * - Ensures that there is a space after every comma if missing
+     */
     private static String fixCommas(String text) {
         if (text == null) return "";
         return text.replaceAll(",(\\S)", ", $1");
     }
 
+    /**
+     * stripAnsi:
+     * - Removes ANSI color codes from a string
+     * - Useful for writing to files without color escape codes
+     */
     private static String stripAnsi(String text) {
         if (text == null) return "";
         return text.replaceAll("\u001b\\[[;\\d]*m", "");
