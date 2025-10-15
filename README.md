@@ -77,7 +77,7 @@ In terminal, airport names will appear green & bold, dates in blue, and times in
 Input File (.txt)  
        │  
        ▼  
-  Prettifier  
+  Prettifier CLI  
        ├─ Replace airport codes (# / ## / *#)  
        ├─ Format dates & times (D / T12 / T24)  
        ├─ Clean whitespace & blank lines  
