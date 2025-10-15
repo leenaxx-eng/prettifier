@@ -54,26 +54,26 @@ Help:
 `Missing CSV`  → `Airport lookup not found`  
 `Malformed CSV`  → ` Airport lookup malformed`  
 `Output file never overwritten on error`  
-
-## 📄 Input File Examples
 <pre>
+## 📄 Input File Examples
+<
 Your flight departs from #HAJ, and your destination is ##EDDW.
 Flight booked: #LAX to *#TLL
 Departure: D(2023-09-18T15:30-07:00)
 Time: T12(2023-09-18T15:30-07:00)
-<pre>
+<
 ## 📄 Output File Examples
-<pre>
+
 Your flight departs from Hannover Airport, and your destination is Bremen Airport.
 Flight booked: Los Angeles International Airport to Tallinn
 Departure: 18 Sep 2023
 Time: 03:30PM (-07:00)
-<pre>
+
 
 In terminal, airport names will appear green & bold, dates in blue, and times in blue.
 ## 🗂 Workflow Diagram
 
-<pre>
+
 Input File (.txt)
        │
        ▼
