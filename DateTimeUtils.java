@@ -7,12 +7,16 @@ public class DateTimeUtils {
 
     // Replaces all dates and times in the text with customer-friendly formats and colors
     public static String replaceDatesAndTimes(String text) {
+
         // Replace full dates (D(...)) with "dd MMM yyyy" format (green)
         text = replaceDatePattern(text, "D\\(([^)]+)\\)", "dd MMM yyyy", Colors.GREEN);
+
         // Replace 12-hour times (T12(...)) with "hh:mma" format and offset (blue)
         text = replaceDatePattern(text, "T12\\(([^)]+)\\)", "hh:mma XXX", Colors.BLUE);
+
         // Replace 24-hour times (T24(...)) with "HH:mm" format and offset (blue)
         text = replaceDatePattern(text, "T24\\(([^)]+)\\)", "HH:mm XXX", Colors.BLUE);
+        
         return text;
     }
 
@@ -26,14 +30,17 @@ public class DateTimeUtils {
             String dateStr = m.group(1); // Extract the ISO date/time inside parentheses
             String replacement = m.group(0); // Default replacement is the original text
 
+           
             try {
                 ZonedDateTime zdt = ZonedDateTime.parse(dateStr); // Parse ISO date/time
                 String formatted;
 
+               
                 // Format full date (D(...))
                 if (pattern.equals("dd MMM yyyy")) {
                     formatted = color + zdt.format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH)) + Colors.RESET;
                 } 
+               
                 // Format 12-hour time (T12(...))
                 else if (pattern.startsWith("hh")) {
                     String timePart = color + zdt.format(DateTimeFormatter.ofPattern("hh:mma", Locale.ENGLISH)) + Colors.RESET;
@@ -43,6 +50,7 @@ public class DateTimeUtils {
                 } 
                 // Format 24-hour time (T24(...))
                 else {
+                  
                     String timePart = color + zdt.format(DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH)) + Colors.RESET;
                     String offset = zdt.getOffset().getId();
                     if (offset.equals("Z")) offset = "+00:00"; // Handle Zulu time

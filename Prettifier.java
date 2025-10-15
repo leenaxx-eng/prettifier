@@ -103,14 +103,6 @@ public class Prettifier {
     }
 
 
-
-    /**
-     * normalizeWhitespace:
-     * - Converts control characters (\r, \f, \v, \n) to a single newline
-     * - Limits consecutive empty lines to a maximum of 2
-     * - Removes trailing spaces and tabs from each line
-     * - Removes trailing empty lines at the end of the text
-     */
     private static String normalizeWhitespace(String text) {
         if (text == null || text.isEmpty()) return "";
 
@@ -131,20 +123,15 @@ public class Prettifier {
         return sb.toString().replaceAll("(\\n\\s*)+$", "");
     }
 
-    /**
-     * fixCommas:
-     * - Ensures that there is a space after every comma if missing
-     */
+    // fixCommas: Ensures that there is a space after every comma if missing
+    
     private static String fixCommas(String text) {
         if (text == null) return "";
         return text.replaceAll(",(\\S)", ", $1");
     }
 
-    /**
-     * stripAnsi:
-     * - Removes ANSI color codes from a string
-     * - Useful for writing to files without color escape codes
-     */
+    // Removes ANSI color codes from a string
+     
     private static String stripAnsi(String text) {
         if (text == null) return "";
         return text.replaceAll("\u001b\\[[;\\d]*m", "");
