@@ -54,7 +54,7 @@ Help:
 `Missing CSV`  → `Airport lookup not found`  
 `Malformed CSV`  → ` Airport lookup malformed`  
 `Output file never overwritten on error`  
-<pre>
+
 ## 📄 Input File Examples
 <
 Your flight departs from #HAJ, and your destination is ##EDDW.
@@ -73,7 +73,7 @@ Time: 03:30PM (-07:00)
 In terminal, airport names will appear green & bold, dates in blue, and times in blue.
 ## 🗂 Workflow Diagram
 
-
+<pre>
 Input File (.txt)
        │
        ▼
