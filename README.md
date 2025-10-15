@@ -62,7 +62,9 @@ Departure ` 12:30PM ` ` (+00:00)`
 
 
 ## 🗂 Workflow Diagram
+
 <pre>
+
 Input File (.txt)
        │
        ▼
@@ -75,4 +77,5 @@ Input File (.txt)
        │
        ▼
   Output File (.txt)
+
 <pre>
